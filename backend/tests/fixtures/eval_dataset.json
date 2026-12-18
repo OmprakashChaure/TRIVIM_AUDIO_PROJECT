@@ -1,0 +1,119 @@
+{
+  "asr_cases": [
+    {
+      "id": "asr-1",
+      "reference": "we need to finalize the quarterly security budget by thursday afternoon",
+      "hypothesis": "we need to finalize the quarterly security budget by thursday afternoon",
+      "ref_segments": [
+        {"speaker": "speaker_1", "start": 0.0, "end": 4.8}
+      ],
+      "hyp_segments": [
+        {"speaker": "speaker_1", "start": 0.0, "end": 4.9}
+      ]
+    },
+    {
+      "id": "asr-2",
+      "reference": "can you share the deployment checklist before tomorrow morning standup",
+      "hypothesis": "can you share the deployment checklist before tomorrow morning stand up",
+      "ref_segments": [
+        {"speaker": "speaker_1", "start": 0.0, "end": 2.4},
+        {"speaker": "speaker_2", "start": 2.5, "end": 5.5}
+      ],
+      "hyp_segments": [
+        {"speaker": "speaker_1", "start": 0.0, "end": 2.3},
+        {"speaker": "speaker_2", "start": 2.5, "end": 5.5}
+      ]
+    },
+    {
+      "id": "asr-3",
+      "reference": "please enable deepgram multi language mode for international customer interviews",
+      "hypothesis": "please enable deepgram multi language mode for international customer interviews",
+      "ref_segments": [
+        {"speaker": "speaker_2", "start": 0.0, "end": 5.0}
+      ],
+      "hyp_segments": [
+        {"speaker": "speaker_2", "start": 0.1, "end": 5.0}
+      ]
+    }
+  ],
+  "corpus": [
+    {
+      "id": "mem-security",
+      "title": "Q4 Security Audit Sign-off",
+      "content": "Security team requires TLS rotation and zero-trust token validation before production release on Friday."
+    },
+    {
+      "id": "mem-mobile",
+      "title": "Mobile Offline Sync Roadmap",
+      "content": "iOS background audio upload will queue chunks locally and retry once Wi-Fi reconnects."
+    },
+    {
+      "id": "mem-deepgram",
+      "title": "Deepgram Nova-3 Multi-Language ASR",
+      "content": "Switched meeting transcription to Deepgram Nova-3 with language=multi and speaker diarization enabled."
+    },
+    {
+      "id": "mem-groq",
+      "title": "Groq Inference Latency Benchmark",
+      "content": "Groq openai/gpt-oss-20b cuts summarization and Q&A response time below 900 milliseconds."
+    },
+    {
+      "id": "mem-budget",
+      "title": "Engineering Cloud Cost Review",
+      "content": "Compute cluster autoscaling reduced idle staging spend by 28 percent this quarter."
+    }
+  ],
+  "retrieval_queries": [
+    {
+      "query": "TLS token security production release",
+      "relevant_ids": ["mem-security"]
+    },
+    {
+      "query": "offline mobile audio retry Wi-Fi",
+      "relevant_ids": ["mem-mobile"]
+    },
+    {
+      "query": "multilingual speaker diarization speech to text",
+      "relevant_ids": ["mem-deepgram"]
+    },
+    {
+      "query": "fast LLM summarization inference latency",
+      "relevant_ids": ["mem-groq"]
+    },
+    {
+      "query": "cloud staging cost savings autoscaling",
+      "relevant_ids": ["mem-budget"]
+    }
+  ],
+  "schema_samples": [
+    {
+      "kind": "memory_extraction",
+      "payload": {
+        "memories": [
+          {
+            "title": "Prepare TLS Rotation",
+            "content": "Rotate staging and production TLS certs before Friday.",
+            "memory_type": "task",
+            "importance": 5,
+            "source_segment_ids": ["seg-1"]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "agent_tool_call",
+      "tool": "search_memories",
+      "arguments": {"query": "security release", "top_k": 5}
+    },
+    {
+      "kind": "agent_tool_call",
+      "tool": "create_memory",
+      "arguments": {
+        "title": "Follow up on billing",
+        "content": "Send updated invoice summary to finance.",
+        "memory_type": "task",
+        "topics": ["finance"]
+      }
+    }
+  ]
+}

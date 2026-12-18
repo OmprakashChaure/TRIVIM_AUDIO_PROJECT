@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <radialGradient id="trivimSphere" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#d7fb7b" />
+      <stop offset="45%" stop-color="#58b62b" />
+      <stop offset="100%" stop-color="#183d2a" />
+    </radialGradient>
+    <linearGradient id="trivimBladeA" x1="12%" y1="6%" x2="88%" y2="94%">
+      <stop offset="0%" stop-color="#b4ef27" />
+      <stop offset="55%" stop-color="#58b62b" />
+      <stop offset="100%" stop-color="#008b48" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#f7faf7" />
+  <circle cx="32" cy="34" r="10.5" fill="url(#trivimSphere)" />
+  <path d="M16 33C17 20 26 9 33.5 9C39.5 9 43.5 17 45.5 23C39 18.5 28.5 21 20 31.5L16 33Z" fill="url(#trivimBladeA)" />
+  <path d="M51 39.5C47 50 35 53 26.5 52C20.5 51.3 15 47.5 14.5 44.5C23 47 34 45 43.5 34.5L51 39.5Z" fill="url(#trivimBladeA)" />
+  <path d="M35.5 11.5C45 14 53 26 52 38C51.4 42.5 46.5 44 43 42.5C45.5 34 42 23 33.5 16L35.5 11.5Z" fill="url(#trivimBladeA)" />
+</svg>
